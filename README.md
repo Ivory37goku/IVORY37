@@ -1,16 +1,11 @@
-## Hi there 👋
-
-<!--
-**Ivory37goku/Ivory37goku** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<img src="portada.png" width="100%" alt="工V龱尺ㄚ㇌7"><br>
+<img src="Proyectos.png" width="100%" alt="Proyectos"><br>
+<a href="https://github.com/Ivory37goku/ivory37-control-laboral"><img src="control-laboral.png" width="100%" alt="Control Laboral · Registra jornadas, viajes y horas extra sin conexión."></a><br>
+<a href="https://github.com/Ivory37goku/gestion-clientes"><img src="gestion-clientes.png" width="100%" alt="Gestión Clientes · Organiza clientes, obras, presupuestos y cobros."></a><br>
+<a href="https://github.com/Ivory37goku/ivory37-iptv"><img src="iptv.png" width="100%" alt="IPTV · Reproduce canales, películas y series con tus listas."></a><br>
+<img src="python.png" width="100%" alt="Python · Edita scripts y gestiona paquetes en Android."><br>
+<img src="titulo-actividad.png" width="100%" alt="Actividad"><br>
+<img src="actividad.png" width="100%" alt="284 contribuciones · 5 repositorios públicos · 4 estrellas"><br>
+<img src="Herramientas.png" width="100%" alt="Herramientas"><br>
+<img src="stack.png" width="100%" alt="HTML5 · JavaScript · Java · CSS3 · Python · Shell · PowerShell · Rust"><br>
+<a href="https://github.com/Ivory37goku?tab=repositories"><img src="firma.png" width="100%" alt="工V龱尺ㄚ㇌7"></a><br>
