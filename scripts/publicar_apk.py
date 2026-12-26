@@ -2,7 +2,7 @@
 
 Uso: python3 scripts/publicar_apk.py   (necesita aapt2 y apksigner en el PATH)
 """
-import hashlib, json, re, subprocess
+import hashlib, json, re, subprocess, unicodedata
 from pathlib import Path
 
 LLAVE = 'ff47732c0fd7f994c641faa046ade52687e25d8ec68db1d257abdc39e7ef8fc2'
@@ -16,6 +16,10 @@ def ejecutar(*orden):
     return r.stdout
 
 
+def sin_acentos(texto):
+    return unicodedata.normalize('NFKD', texto).encode('ascii', 'ignore').decode()
+
+
 def leer(apk):
     firmas = re.findall(r'certificate SHA-256 digest: (\w+)',
                         ejecutar('apksigner', 'verify', '--min-sdk-version', '24', '--print-certs', str(apk)))
@@ -25,7 +29,7 @@ def leer(apk):
                       ejecutar('aapt2', 'dump', 'badging', str(apk)), re.M)
     if not datos or not re.fullmatch(r'[\w.-]+', datos[3]):
         raise ValueError('no se puede leer su versión')
-    return datos[1], int(datos[2]), datos[3]
+    return datos[1], int(datos[2]), datos[3].removesuffix('-preview')  # Control Laboral, edición paralela.
 
 
 lista = json.loads(Path('versiones.json').read_text())
@@ -38,7 +42,7 @@ for apk in sorted(Path('apk').glob('*.apk')):
         if paquete not in apps:
             raise ValueError(f'{paquete} no está autorizada en versiones.json')
         app = apps[paquete]
-        destino = apk.with_name(f"{app['name'].replace(' ', '-')}-{version}.apk")
+        destino = apk.with_name(f"{sin_acentos(app['name']).replace(' ', '-')}-{version}.apk")
         if destino != apk:
             if destino.exists():
                 raise ValueError(f'ya existe {destino.name}')

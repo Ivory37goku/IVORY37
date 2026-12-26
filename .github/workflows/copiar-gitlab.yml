@@ -5,6 +5,9 @@ name: Copiar a GitLab
 on:
   push:
   workflow_dispatch:
+  workflow_run: # Lo que guarda «Publicar APK» no dispara push.
+    workflows: ['Publicar APK']
+    types: [completed]
   schedule:
     - cron: '23 5 * * *'
 permissions:

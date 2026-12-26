@@ -38,12 +38,6 @@
    row.querySelector('summary em').textContent=version;
    row.querySelector('.qr-directo summary').textContent='QR para Android · '+version;
  }
- // El evento llega antes de que la ficha cambie su enlace: se espera a que lo haga.
- window.addEventListener('creaciones:release-ready',({detail})=>setTimeout(()=>{
-   const card=document.querySelector('.nueva[data-repo="'+detail.repository+'"]');
-   const apk=document.querySelector('.app-card[data-repository="'+detail.repository+'"] [data-extension="apk"] a.download-link');
-   if(card&&apk)tarjeta(card,detail.name,detail.tag.replace(/^v/,''),apk.href);
- }));
  fetch('https://raw.githubusercontent.com/Ivory37goku/IVORY37/main/versiones.json',{cache:'no-cache',signal:AbortSignal.timeout?.(6000)})
    .then(r=>{if(!r.ok)throw Error('Lista no disponible');return r.json();})
    .then(list=>{
