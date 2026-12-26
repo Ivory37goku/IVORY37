@@ -1,0 +1,32 @@
+# Al subir una APK firmada a apk/, actualiza versiones.json: de ahí leen la web y los avisos de Creaciones.
+name: Publicar APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['apk/*.apk', 'scripts/publicar_apk.py', '.github/workflows/publicar-apk.yml']
+permissions:
+  contents: write
+concurrency: publicar-apk
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Comprobar y publicar
+        run: |
+          PATH="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1):$PATH"
+          python3 scripts/publicar_apk.py
+      - name: Guardar la lista
+        if: ${{ !cancelled() }} # Una APK rechazada no frena a las demás.
+        run: |
+          git add -A apk versiones.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'release: actualizar la lista de versiones'
+          git pull --rebase origin main
+          git push origin HEAD:main
