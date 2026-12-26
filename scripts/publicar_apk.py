@@ -44,9 +44,9 @@ for apk in sorted(Path('apk').glob('*.apk')):
         app = apps[paquete]
         destino = apk.with_name(f"{sin_acentos(app['name']).replace(' ', '-')}-{version}.apk")
         if destino != apk:
-            if destino.exists():
-                raise ValueError(f'ya existe {destino.name}')
-            apk.rename(destino)
+            if destino.exists() and destino.read_bytes() != apk.read_bytes():
+                raise ValueError(f'ya existe {destino.name} con otro contenido')
+            apk.replace(destino)  # Si es una copia idéntica, se queda solo una.
         if codigo > app['versionCode']:
             app.update(versionCode=codigo, version=version, url=BASE + destino.name)
             print(f"{app['name']} {version} publicada")
