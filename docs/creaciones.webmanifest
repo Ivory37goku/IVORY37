@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Creaciones de 工V龱尺ㄚ㇌7",
+  "short_name": "Creaciones",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#111a21",
+  "background_color": "#0b1015",
+  "icons": [
+    {
+      "src": "assets/creaciones-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/creaciones-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
