@@ -37,7 +37,7 @@
 /* Inicio: todas las apps con la misma tarjeta. La lista desplegable queda para las fichas. */
 .downloads:not(.app-detail-view) .nuevas:not([hidden]) ~ #biblioteca{display:none}
 .nuevas .nueva .portada{aspect-ratio:1.65;background:#090a10}
-.nuevas .nueva .portada img{width:auto;height:70%;aspect-ratio:1;object-fit:cover;border-radius:22%}
+.nuevas .nueva .portada img{width:100%;height:100%;object-fit:cover}
 .nuevas .nueva .pie a{background:#a6d94a;color:#0b1015}
 /* La APK de cada app es la de la lista pública: las de las publicaciones llevan otra firma. */
 [data-package] .avanzado [data-extension="apk"],[data-package] .avanzado .apk-qr{display:none!important}
