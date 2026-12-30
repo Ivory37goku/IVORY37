@@ -5,6 +5,9 @@
 <a href="https://github.com/Ivory37goku/ivory37-iptv"><img src="iptv.png" width="100%" alt="IPTV · Reproduce canales, películas y series con tus listas."></a><br>
 <a href="https://github.com/Ivory37goku/IVORY37/tree/main/ivory37-chat"><img src="docs/assets/ivory-chat.webp" width="100%" alt="Ivory Chat · Mensajería y llamadas para Android"></a><br>
 <img src="python.png" width="100%" alt="Python · Edita scripts y gestiona paquetes en Android."><br>
+
+[Ivory Chat 1.17.1](https://raw.githubusercontent.com/Ivory37goku/IVORY37/main/apk/Ivory-Chat-1.17.1.apk) · [Firmador 37 1.5](https://raw.githubusercontent.com/Ivory37goku/IVORY37/main/apk/Firmador-37-1.5.apk) · [Verificar descargas](apk/SHA256SUMS)
+
 <img src="titulo-actividad.png" width="100%" alt="Actividad"><br>
 <img src="actividad.png" width="100%" alt="284 contribuciones · 5 repositorios públicos · 4 estrellas"><br>
 <img src="Herramientas.png" width="100%" alt="Herramientas"><br>

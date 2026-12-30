@@ -2,9 +2,15 @@
 
 ![Ivory Chat](../docs/assets/ivory-chat.webp)
 
-**[Descargar APK firmada · 1.14.3](https://raw.githubusercontent.com/Ivory37goku/IVORY37/main/apk/Ivory-Chat-1.14.3.apk)** · [Abrir en Creaciones](https://ivory37goku.github.io/IVORY37/#app/ivory37-chat) · [Comprobar SHA-256](../apk/SHA256SUMS)
+**[Descargar APK firmada · 1.17.1](https://raw.githubusercontent.com/Ivory37goku/IVORY37/main/apk/Ivory-Chat-1.17.1.apk)** · [Abrir en Creaciones](https://ivory37goku.github.io/IVORY37/#app/ivory37-chat) · [Comprobar SHA-256](../apk/SHA256SUMS)
 
 Cliente no oficial de Telegram para Android 9 o posterior en dispositivos ARM64. Reúne hasta tres cuentas, carpetas, conversaciones por temas, traducción y reproducción multimedia. Las funciones propias de Ivory no incluyen una suscripción a Telegram Premium.
+
+## Novedades de la 1.17.1
+
+La lupa de la cabecera abre la búsqueda. Debajo de Historias aparecen directamente las carpetas. Puedes hacer capturas en conversaciones normales y cambiar esta opción en Ajustes → Privacidad y seguridad. Los chats secretos y protegidos mantienen sus restricciones.
+
+También puedes copiar enlaces y fragmentos, importar temas, personalizar la barra inferior y editar una foto antes de enviarla.
 
 ## Primer inicio
 
@@ -14,12 +20,12 @@ Cliente no oficial de Telegram para Android 9 o posterior en dispositivos ARM64.
 
 ## Notificaciones
 
-En Ajustes → Notificaciones y sonidos puedes activar Firebase en dispositivos con Google Play Services. La conexión permanente es opcional. En la versión 1.14.3 puedes comparar los avisos activos de Telegram con los de Android y recuperar en silencio los que falten. La recepción en segundo plano depende de la red y de los permisos del sistema.
+En Ajustes → Notificaciones y sonidos puedes activar Firebase en dispositivos con Google Play Services. La conexión permanente es opcional. En la versión 1.17.1 puedes comparar los avisos activos de Telegram con los de Android y recuperar en silencio los que falten. La recepción en segundo plano depende de la red y de los permisos del sistema.
 
 ## Identificación de la descarga
 
-- Paquete `com.ivory37.chat` · código 25
-- SHA-256 de la APK `d55942a79915a52f286b7d7383c371233da6fce1385c27936f83dda2cc3aaada`
+- Paquete `com.ivory37.chat` · código 35
+- SHA-256 de la APK `a6bfbf727bae47a447b922048e2208693c162220e7718cf77430973b81453923`
 - SHA-256 del certificado `ff47732c0fd7f994c641faa046ade52687e25d8ec68db1d257abdc39e7ef8fc2`
 
 [Historial de APK publicadas](https://github.com/Ivory37goku/IVORY37/tree/main/apk)
