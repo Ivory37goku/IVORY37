@@ -1,9 +1,52 @@
 (()=>{
  const list = ()=>document.querySelectorAll('#biblioteca .producto');
+ const grid=document.querySelector('.nuevas');
+ const total=document.getElementById('total');
+ function platformCards(os){
+   const cards=[];
+   for(const row of list()){
+     const links=Array.from(row.querySelectorAll('.paquetes a')).filter(a=>
+       os==='ios' ? a.dataset.os==='all' && a.textContent.trim()==='Web' : a.dataset.os===os);
+     if(!links.length)continue;
+     const original=row.dataset.package && grid.querySelector('[data-package="'+row.dataset.package+'"]');
+     const card=document.createElement('article');
+     card.className='nueva plataforma';
+     card.innerHTML='<a class="portada"><img alt=""></a><div class="pie"><div><strong></strong><small></small></div></div>';
+     const name=row.querySelector('summary strong').textContent;
+     const cover=card.querySelector('.portada');
+     cover.href='#app/'+row.dataset.app;
+     cover.setAttribute('aria-label','Abrir ficha de '+name);
+     cover.querySelector('img').src=(original||row).querySelector('img').src;
+     card.querySelector('strong').textContent=name;
+     const version=row.querySelector('[data-release-version]')?.textContent.replace(/^v/,'');
+     card.querySelector('small').textContent=os==='ios'?'Web · iOS':[version,os==='linux'?'Linux':'Windows'].filter(Boolean).join(' · ');
+     for(const source of links){
+       const a=source.cloneNode(true);
+       a.hidden=false;
+       if(os!=='ios')a.textContent='↓ '+source.textContent;
+       card.querySelector('.pie').append(a);
+     }
+     cards.push(card);
+   }
+   return cards;
+ }
+ function render(){
+   const os=document.querySelector('.platform-picker :checked')?.value||'all';
+   const android=['all','android'].includes(os);
+   grid.hidden=location.hash.startsWith('#app/');
+   grid.querySelectorAll('.plataforma').forEach(c=>c.remove());
+   for(const card of grid.children)card.hidden=!android;
+   if(!android)grid.append(...platformCards(os));
+   const count=grid.querySelectorAll('.nueva:not([hidden])').length;
+   total.textContent=count+(count===1?' app':' apps');
+ }
+ new MutationObserver(()=>{
+   if(!['all','android'].includes(document.querySelector('.platform-picker :checked')?.value))render();
+ }).observe(document.getElementById('biblioteca'),{subtree:true,attributes:true,attributeFilter:['href'],childList:true});
  function refresh() {
    const radio=document.querySelector('.platform-picker :checked');
    const android=!radio||['all','android'].includes(radio.value)||location.hash.startsWith('#app/');
-   document.querySelector('.nuevas').hidden=!android||location.hash.startsWith('#app/');
+   render();
    for(const row of list()){
      const qr=row.querySelector('.qr-directo');
      qr.hidden=!android;
@@ -102,3 +145,28 @@
  window.addEventListener('ivory-resume',sync);
  setInterval(sync,300000);sync();
 })();
+
+// Mantener la portada incluida si la descarga falla o el dispositivo está sin conexión.
+if(location.hostname==='appassets.androidplatform.net'||window.creacionesDesktop){
+  const covers=[...document.querySelectorAll('.nueva[data-package] .portada img')].map(img=>({
+    img,file:img.getAttribute('src').split('/').pop()
+  }));
+  function updateCovers(){
+    const hour=Math.floor(Date.now()/3600000);
+    for(const {img,file} of covers){
+      const url='https://raw.githubusercontent.com/Ivory37goku/IVORY37/main/docs/assets/'+file+'?v='+hour;
+      if(img.src===url)continue;
+      const probe=new Image();
+      probe.onload=()=>{
+        img.src=url;
+        for(const other of document.querySelectorAll('.plataforma .portada img')){
+          if(new URL(other.src).pathname.endsWith('/'+file))other.src=url;
+        }
+      };
+      probe.src=url;
+    }
+  }
+  updateCovers();
+  window.addEventListener('online',updateCovers);
+  window.addEventListener('ivory-resume',updateCovers);
+}

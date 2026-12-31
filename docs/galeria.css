@@ -41,3 +41,7 @@
 .nuevas .nueva .pie a{background:#a6d94a;color:#0b1015}
 /* La APK de cada app es la de la lista pública: las de las publicaciones llevan otra firma. */
 [data-package] .avanzado [data-extension="apk"],[data-package] .avanzado .apk-qr{display:none!important}
+.nuevas .nueva .portada img{object-fit:contain}
+.nueva[hidden]{display:none}
+.nueva .pie{min-width:0;overflow-wrap:anywhere}
+.nueva .pie a{box-sizing:border-box}
