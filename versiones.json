@@ -9,6 +9,6 @@
     {"name": "Firmador 37", "package": "com.ivory37.firmador", "versionCode": 6, "version": "1.5", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Firmador-37-1.5.apk"},
     {"name": "Python Ivory37", "package": "com.ivory37.python", "versionCode": 35, "version": "0.34", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Python-Ivory37-0.34.apk"},
     {"name": "Ivory37 IPTV", "package": "com.ivory37.tvapp", "versionCode": 225, "version": "2.2.5", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Ivory37-IPTV-2.2.5.apk"},
-    {"name": "Termux Ivory37", "package": "com.ivry37", "versionCode": 33, "version": "1.28.4", "url": "https://github.com/Ivory37goku/ivory37-terminal/releases/tag/v1.28.4"}
+    {"name": "Termux Ivory37", "package": "com.ivry37", "versionCode": 34, "version": "1.28.5", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Termux-Ivory37-1.28.5.apk"}
   ]
 }
