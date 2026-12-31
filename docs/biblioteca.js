@@ -14,15 +14,12 @@
     downloads.classList.toggle('app-detail-view',!!active);
     if(active)delete downloads.dataset.platform;
     else downloads.dataset.platform=os;
-    let count=0;
     for(const row of rows()){
       const links=Array.from(row.querySelectorAll('.paquetes a'));
       for(const a of links)a.hidden=os!=='all' && a.dataset.os!=='all' && !a.dataset.os.split(' ').includes(os);
       row.hidden=active ? row!==active : !links.some(a=>!a.hidden);
       if(row.hidden)row.open=false;
-      else count++;
     }
-    document.getElementById('total').textContent=count+(count===1?' app':' apps');
     document.getElementById('total').hidden=!!active;
     document.getElementById('downloads-title').textContent=active?.querySelector('summary strong')?.textContent||'Aplicaciones';
   }

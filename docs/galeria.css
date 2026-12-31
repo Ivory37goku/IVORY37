@@ -45,3 +45,4 @@
 .nueva[hidden]{display:none}
 .nueva .pie{min-width:0;overflow-wrap:anywhere}
 .nueva .pie a{box-sizing:border-box}
+#app-ivory37-terminal>summary img{object-fit:cover;object-position:1% center}
