@@ -151,22 +151,32 @@ if(location.hostname==='appassets.androidplatform.net'||window.creacionesDesktop
   const covers=[...document.querySelectorAll('.nueva[data-package] .portada img')].map(img=>({
     img,file:img.getAttribute('src').split('/').pop()
   }));
+  let generation=0;
   function updateCovers(){
-    const hour=Math.floor(Date.now()/3600000);
-    for(const {img,file} of covers){
-      const url='https://raw.githubusercontent.com/Ivory37goku/IVORY37/main/docs/assets/'+file+'?v='+hour;
-      if(img.src===url)continue;
+    if(document.hidden||!navigator.onLine)return;
+    const current=++generation;
+    const stamp=Date.now();
+    for(const {file} of covers){
       const probe=new Image();
+      const path=file+'?v='+stamp;
       probe.onload=()=>{
-        img.src=url;
-        for(const other of document.querySelectorAll('.plataforma .portada img')){
-          if(new URL(other.src).pathname.endsWith('/'+file))other.src=url;
+        if(current!==generation)return;
+        for(const img of document.querySelectorAll('.nueva .portada img, .producto>summary img')){
+          if(new URL(img.src).pathname.endsWith('/'+file))img.src=probe.src;
         }
       };
-      probe.src=url;
+      probe.onerror=()=>{
+        if(current!==generation)return;
+        probe.onerror=null;
+        probe.src='https://ivory37goku.github.io/IVORY37/assets/'+path;
+      };
+      probe.src='https://raw.githubusercontent.com/Ivory37goku/IVORY37/main/docs/assets/'+path;
     }
   }
-  updateCovers();
-  window.addEventListener('online',updateCovers);
-  window.addEventListener('ivory-resume',updateCovers);
+  let timer;
+  function schedule(){clearTimeout(timer);timer=setTimeout(updateCovers,250)}
+  schedule();
+  for(const event of ['online','ivory-resume','pageshow'])window.addEventListener(event,schedule);
+  document.addEventListener('visibilitychange',schedule);
+  setInterval(schedule,300000);
 }
