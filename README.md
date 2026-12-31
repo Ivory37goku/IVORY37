@@ -4,6 +4,7 @@
 <a href="https://github.com/Ivory37goku/gestion-clientes"><img src="gestion-clientes.png" width="100%" alt="Gestión Clientes · Organiza clientes, obras, presupuestos y cobros."></a><br>
 <a href="https://github.com/Ivory37goku/ivory37-iptv"><img src="iptv.png" width="100%" alt="IPTV · Reproduce canales, películas y series con tus listas."></a><br>
 <a href="https://github.com/Ivory37goku/IVORY37/tree/main/ivory37-chat"><img src="docs/assets/ivory-chat.webp" width="100%" alt="Ivory Chat · Mensajería y llamadas para Android"></a><br>
+<a href="https://github.com/Ivory37goku/IVORY37/tree/main/ivory37-ia"><img src="docs/assets/ivory-ia.webp" width="100%" alt="IVORY37 IA · Asistente para Android"></a><br>
 <img src="python.png" width="100%" alt="Python · Edita scripts y gestiona paquetes en Android."><br>
 
 [IVORY37 IA 2.5.0](https://raw.githubusercontent.com/Ivory37goku/IVORY37/main/apk/IVORY37-IA-2.5.0.apk) · [Ivory Chat 1.20.1](https://raw.githubusercontent.com/Ivory37goku/IVORY37/main/apk/Ivory-Chat-1.20.1.apk) · [Firmador 37 1.5](https://raw.githubusercontent.com/Ivory37goku/IVORY37/main/apk/Firmador-37-1.5.apk) · [Verificar descargas](apk/SHA256SUMS)
