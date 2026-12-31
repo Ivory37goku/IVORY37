@@ -25,28 +25,39 @@ def leer(apk):
                         ejecutar('apksigner', 'verify', '--min-sdk-version', '24', '--print-certs', str(apk)))
     if set(firmas) != {LLAVE}:
         raise ValueError('no está firmada con tu llave')
+    info = ejecutar('aapt2', 'dump', 'badging', str(apk))
     datos = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'",
-                      ejecutar('aapt2', 'dump', 'badging', str(apk)), re.M)
+                      info, re.M)
     if not datos or not re.fullmatch(r'[\w.-]+', datos[3]):
         raise ValueError('no se puede leer su versión')
-    return datos[1], int(datos[2]), datos[3].removesuffix('-preview')  # Control Laboral, edición paralela.
+    label = re.search(r"^application-label:'([^']+)'", info, re.M)
+    return (label[1] if label else datos[1]), datos[1], int(datos[2]), datos[3].removesuffix('-preview')  # Control Laboral, edición paralela.
 
 
 lista = json.loads(Path('versiones.json').read_text())
-# Solo las apps que ya se descargan desde aquí: una app nueva se añade a mano en versiones.json.
+# Conserva las entradas externas y registra nuevas APK firmadas del propietario.
 apps = {a['package']: a for a in lista['apps'] if a['url'].startswith(BASE)}
 fallos = []
 for apk in sorted(Path('apk').glob('*.apk')):
     try:
-        paquete, codigo, version = leer(apk)
+        nombre, paquete, codigo, version = leer(apk)
         if paquete not in apps:
-            raise ValueError(f'{paquete} no está autorizada en versiones.json')
+            if not re.fullmatch(r'[A-Za-z]\w*(\.\w+)+', paquete) or any(x['package']==paquete for x in lista['apps']):
+                raise ValueError('paquete inválido o administrado externamente')
+            nombre = re.sub(r'[^A-Za-z0-9 ._-]+','',sin_acentos(nombre.replace('工V龱尺ㄚ㇌7','IVORY37'))).strip(' .-_')
+            if len(nombre)<3 or any(x['name'].replace(' ','-').lower()==nombre.replace(' ','-').lower() for x in lista['apps']):
+                nombre = paquete
+            if apk.name.endswith('-preview.apk') or codigo<1:
+                raise ValueError('revisa la versión de la nueva aplicación')
+            apps[paquete] = dict(name=nombre, package=paquete, versionCode=0)
+
         app = apps[paquete]
         destino = apk.with_name(f"{sin_acentos(app['name']).replace(' ', '-')}-{version}.apk")
         if destino != apk:
             if destino.exists() and destino.read_bytes() != apk.read_bytes():
                 raise ValueError(f'ya existe {destino.name} con otro contenido')
             apk.replace(destino)  # Si es una copia idéntica, se queda solo una.
+        if 'url' not in app: lista['apps'].append(app)
         if codigo > app['versionCode']:
             app.update(versionCode=codigo, version=version, url=BASE + destino.name)
             print(f"{app['name']} {version} publicada")

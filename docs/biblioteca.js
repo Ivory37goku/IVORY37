@@ -92,6 +92,7 @@
     }
     filter();
   }
+  window.addEventListener('catalog-add',e=>{bind(e.detail);route()});
   window.addEventListener('hashchange',route);
   if(target&&!location.hash)location.replace('#app/'+target.dataset.app);
   route();
