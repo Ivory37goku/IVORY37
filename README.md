@@ -1,4 +1,4 @@
-<img src="portada.png" width="100%" alt="工V龱尺ㄚ㇌7"><br>
+<img src="docs/assets/ivory37-apps.webp" width="100%" alt="工V龱尺ㄚ㇌7 · Chat, IA, Control Laboral, Creaciones, Firmador 37, Gestión Clientes, Python Studio, IPTV Player y Termux"><br>
 <img src="Proyectos.png" width="100%" alt="Proyectos"><br>
 <a href="https://github.com/Ivory37goku/ivory37-control-laboral"><img src="control-laboral.png" width="100%" alt="Control Laboral · Registra jornadas, viajes y horas extra sin conexión."></a><br>
 <a href="https://github.com/Ivory37goku/gestion-clientes"><img src="gestion-clientes.png" width="100%" alt="Gestión Clientes · Organiza clientes, obras, presupuestos y cobros."></a><br>
