@@ -3,12 +3,14 @@
   "apps": [
     {"name": "IVORY37 IA", "package": "com.ivory37.ai", "versionCode": 18, "version": "2.5.0", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/IVORY37-IA-2.5.0.apk"},
     {"name": "Ivory Chat", "package": "com.ivory37.chat", "versionCode": 55, "version": "1.23.0", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Ivory-Chat-1.23.0.apk"},
-    {"name": "Control Laboral", "package": "com.ivory37.controllaboral.preview", "versionCode": 54, "version": "3.3.45", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Control-Laboral-3.3.45.apk"},
+    {"name": "Control Laboral", "package": "com.ivory37.controllaboral.preview", "versionCode": 56, "version": "3.3.47", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Control-Laboral-3.3.47.apk"},
     {"name": "Gestión Clientes", "package": "com.ivory37.gestionclientes", "versionCode": 76, "version": "1.0.76", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Gestion-Clientes-1.0.76.apk"},
-    {"name": "Creaciones", "package": "com.ivory37.creaciones.catalogo", "versionCode": 21, "version": "1.0.20", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Creaciones-1.0.20.apk"},
+    {"name": "Creaciones", "package": "com.ivory37.creaciones.catalogo", "versionCode": 22, "version": "1.0.21", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Creaciones-1.0.21.apk"},
     {"name": "Firmador 37", "package": "com.ivory37.firmador", "versionCode": 6, "version": "1.5", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Firmador-37-1.5.apk"},
     {"name": "Python Ivory37", "package": "com.ivory37.python", "versionCode": 35, "version": "0.34", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Python-Ivory37-0.34.apk"},
     {"name": "Ivory37 IPTV", "package": "com.ivory37.tvapp", "versionCode": 225, "version": "2.2.5", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Ivory37-IPTV-2.2.5.apk"},
-    {"name": "Termux Ivory37", "package": "com.ivry37", "versionCode": 34, "version": "1.28.5", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Termux-Ivory37-1.28.5.apk"}
+    {"name": "Termux Ivory37", "package": "com.ivry37", "versionCode": 34, "version": "1.28.5", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Termux-Ivory37-1.28.5.apk"},
+    {"name": "IVORY37 Python Academy", "package": "com.ivory37.pythonacademy", "versionCode": 9, "version": "3.1.0", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/IVORY37-Python-Academy-3.1.0.apk"},
+    {"name": "IVORY37 STRIKE", "package": "com.ivory37.strike", "versionCode": 7, "version": "3.3.0", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/IVORY37-STRIKE-3.3.0.apk"}
   ]
 }
