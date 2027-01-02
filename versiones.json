@@ -2,7 +2,7 @@
   "schema": 1,
   "apps": [
     {"name": "IVORY37 IA", "package": "com.ivory37.ai", "versionCode": 18, "version": "2.5.0", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/IVORY37-IA-2.5.0.apk"},
-    {"name": "Ivory Chat", "package": "com.ivory37.chat", "versionCode": 47, "version": "1.20.1", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Ivory-Chat-1.20.1.apk"},
+    {"name": "Ivory Chat", "package": "com.ivory37.chat", "versionCode": 55, "version": "1.23.0", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Ivory-Chat-1.23.0.apk"},
     {"name": "Control Laboral", "package": "com.ivory37.controllaboral.preview", "versionCode": 54, "version": "3.3.45", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Control-Laboral-3.3.45.apk"},
     {"name": "Gestión Clientes", "package": "com.ivory37.gestionclientes", "versionCode": 76, "version": "1.0.76", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Gestion-Clientes-1.0.76.apk"},
     {"name": "Creaciones", "package": "com.ivory37.creaciones.catalogo", "versionCode": 21, "version": "1.0.20", "url": "https://github.com/Ivory37goku/IVORY37/raw/main/apk/Creaciones-1.0.20.apk"},
